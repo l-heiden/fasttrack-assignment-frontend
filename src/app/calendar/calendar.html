@@ -1,4 +1,4 @@
-<div class="toolbal">
+<div class="toolbar">
   <button (click)="openCreateHolidayDialog()">Add Holiday</button>
 </div>
 
@@ -9,6 +9,7 @@
 </div>
 
 <mwl-calendar-month-view
+  (eventClicked)="onEventClicked($event.event)"
   [viewDate]="viewDate"
   [events]="events">
 </mwl-calendar-month-view>

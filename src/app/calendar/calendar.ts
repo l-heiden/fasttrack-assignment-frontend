@@ -38,14 +38,24 @@ export class CalendarComponent implements OnInit {
     this.loadHolidays();
   }
 
+  //Delete event when you click on it
+  onEventClicked(event: CalendarEvent) {
+    this.holidayService.deleteHoliday(event.meta.holidayId).subscribe(() => {
+      this.loadHolidays();
+    });
+  }
+
+  //Open create holiday dialog
   openCreateHolidayDialog() {
     this.showCreateHoliday = true;
   }
 
+  //Close create holiday dialog
   closeCreateHolidayDialog() {
     this.showCreateHoliday = false;
   }
 
+  //Create a holiday based on the form data
   saveHoliday(data: any) {
     this.holidayService.createHoliday(data).subscribe(() => {
       this.closeCreateHolidayDialog();
@@ -89,6 +99,7 @@ export class CalendarComponent implements OnInit {
         days.forEach(day => {
           holidayEvents.push({
             title: `${h.employeeId} holiday`,
+            meta: h,
             start: day,
             color: { primary: '#1e90ff', secondary: '#D1E8FF' }
           });

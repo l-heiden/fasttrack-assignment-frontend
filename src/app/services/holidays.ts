@@ -17,4 +17,9 @@ export class Holidays {
   createHoliday(holiday: any) {
     return this.http.post<any>(this.baseUrl, holiday);
   }
+
+  deleteHoliday(id: any) {
+    console.log(this.baseUrl + "/" + id);
+    return this.http.delete(this.baseUrl + "/" + id);
+  }
 }
