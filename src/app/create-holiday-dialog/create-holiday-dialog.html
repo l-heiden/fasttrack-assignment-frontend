@@ -1,0 +1,19 @@
+<div class="dialog-backdrop">
+  <div class="dialog">
+    <h2>Create Holiday</h2>
+
+    <label>Label</label>
+    <input [(ngModel)]="holidayLabel" />
+
+    <label>Start Date</label>
+    <input type="date" [(ngModel)]="startOfHoliday" />
+
+    <label>End Date</label>
+    <input type="date" [(ngModel)]="endOfHoliday" />
+
+    <div class="actions">
+      <button (click)="onCancel()">Cancel</button>
+      <button (click)="onSave()">Save</button>
+    </div>
+  </div>
+</div>

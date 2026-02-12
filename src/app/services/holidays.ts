@@ -6,11 +6,15 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class Holidays {
-  private baseUrl = 'http://localhost:8080/holidays/klm012345';
+  private baseUrl = 'http://localhost:8080/holidays';
 
   constructor(private http: HttpClient) {}
 
   getAllHolidays(): Observable<any[]> {
-    return this.http.get<any[]>(this.baseUrl);
+    return this.http.get<any[]>(this.baseUrl + "/klm012345");
+  }
+
+  createHoliday(holiday: any) {
+    return this.http.post<any>(this.baseUrl, holiday);
   }
 }

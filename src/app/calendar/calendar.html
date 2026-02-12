@@ -1,3 +1,7 @@
+<div class="toolbal">
+  <button (click)="openCreateHolidayDialog()">Add Holiday</button>
+</div>
+
 <div class="calendar-header">
     <button (click)="viewDate = addMonths(viewDate, -1)"></button> 
     <h2>{{ viewDate | date: 'MMMM yyyy' }}</h2>
@@ -8,3 +12,10 @@
   [viewDate]="viewDate"
   [events]="events">
 </mwl-calendar-month-view>
+
+<app-create-holiday-dialog
+  *ngIf="showCreateHoliday"
+  (save)="saveHoliday($event)"
+  (cancel)="closeCreateHolidayDialog()">
+</app-create-holiday-dialog>
+

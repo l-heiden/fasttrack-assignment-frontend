@@ -4,6 +4,7 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { CalendarEvent, CalendarView } from 'angular-calendar';
 import { Holidays } from '../services/holidays';
+import { CreateHolidayDialogComponent } from '../create-holiday-dialog/create-holiday-dialog';
 
 import "./calendar.css";
 
@@ -13,7 +14,8 @@ import "./calendar.css";
   standalone: true,
   imports: [
     CommonModule,
-    CalendarModule
+    CalendarModule,
+    CreateHolidayDialogComponent
   ],
   providers: [
     {
@@ -28,11 +30,27 @@ export class CalendarComponent implements OnInit {
   viewDate = new Date();
   view: CalendarView = CalendarView.Month;
   events: CalendarEvent[] = [];
+  showCreateHoliday = false;
 
   constructor(private holidayService: Holidays) {}
 
   ngOnInit(): void {
     this.loadHolidays();
+  }
+
+  openCreateHolidayDialog() {
+    this.showCreateHoliday = true;
+  }
+
+  closeCreateHolidayDialog() {
+    this.showCreateHoliday = false;
+  }
+
+  saveHoliday(data: any) {
+    this.holidayService.createHoliday(data).subscribe(() => {
+      this.closeCreateHolidayDialog();
+      this.loadHolidays();
+    });
   }
 
   //function to switch the calendar from one month to another
@@ -44,7 +62,7 @@ export class CalendarComponent implements OnInit {
     return d;
   }
 
-  //function to calculate the dates between two dates
+  //Calculate amount of days between two different dates
   getDatesBetween(start: Date, end: Date): Date[] {
     const dates: Date[] = [];
     const current = new Date(start);
@@ -76,7 +94,6 @@ export class CalendarComponent implements OnInit {
           });
         });
       });
-      console.log(holidayEvents);
       this.events = holidayEvents;
     });
   }
