@@ -1,0 +1,10 @@
+<div class="calendar-header">
+    <button (click)="viewDate = addMonths(viewDate, -1)"></button> 
+    <h2>{{ viewDate | date: 'MMMM yyyy' }}</h2>
+    <button (click)="viewDate = addMonths(viewDate, 1)"></button> 
+</div>
+
+<mwl-calendar-month-view
+  [viewDate]="viewDate"
+  [events]="events">
+</mwl-calendar-month-view>

@@ -1,0 +1,16 @@
+.calendar-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.calendar-header button {
+  background: #1e90ff;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  font-size: 1.2rem;
+  border-radius: 6px;
+}
