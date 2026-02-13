@@ -1,59 +1,59 @@
-# FasstrackAssignmentFrontend
+# Fasttrack Assignment – Uitwerking
+## Backend
+In de backend zijn de eerste drie user stories geïmplementeerd, inclusief de bijbehorende business rules:
+1.	Als crew member wil ik een overzicht zien van mijn geplande holidays.
+2.	Als crew member wil ik een nieuwe, geldige holiday kunnen aanmaken.
+3.	Als crew member wil ik een geplande holiday kunnen annuleren.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
 
-## Development server
+### Employees
+Voor deze opdracht was geen login- of registratiesysteem vereist. Employees worden daarom handmatig via Postman aangemaakt met een JSON object dat een employeeId en naam bevat.
 
-To start a local development server, run:
 
+### Holidays
+Holidays kunnen eveneens via Postman worden aangemaakt. De backend ondersteunt:
+•	Het aanmaken van holidays
+•	Het verwijderen van een holiday op basis van een holidayId
+•	Het ophalen van alle holidays van een specifieke employee via
 ```bash
-ng serve
+GET /holidays/{employeeId}
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Tests
+Er zijn tests geschreven voor de EmployeeServiceImpl en HolidayServiceImpl. Door tijdsgebrek zijn er geen tests toegevoegd voor controllers of aanvullende componenten.
 
-## Code scaffolding
+## Frontend (Angular)
+De frontend maakt het mogelijk om holidays aan te maken, in te zien en te verwijderen. Er is geen loginmechanisme; in plaats daarvan kan de gebruiker een employeeId invullen in een textbox. Dit fungeert als een eenvoudige manier om “in te loggen” voor deze proof of concept.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Kalenderweergave
+- De applicatie gebruikt angular-calendar om een maandkalender te tonen.
+- Alle aangemaakte holidays worden als kalender events weergegeven.
+- Holidays worden omgezet naar events die per dag zichtbaar zijn.
 
-```bash
-ng generate component component-name
-```
+### Holiday aanmaken
+- Via de knop “Add holiday” opent een dialog.
+- De gebruiker vult een label, startdatum en einddatum in.
+- De dialog stuurt de gegevens terug naar de parent component.
+- De parent verwerkt de gegevens en stuurt ze door naar de backend.
+- De dialog kan ook worden gesloten zonder een holiday aan te maken.
+Holiday verwijderen
+- De gebruiker kan een holiday verwijderen door op een event in de kalender te klikken.
+- Bij het klikken wordt de bijbehorende holiday direct verwijderd en de kalender ververst.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Wat ik zou verbeteren met nog 4 uur?
+### Backend
+- User stories 4 en 5 implementeren
+- Controller tests toevoegen
+- Overlapping van holidays tussen medewerkers voorkomen
+- Automatische generatie van KLM geformatteerde IDs
+- Custom exceptions toevoegen
+- DTO’s gebruiken voor responses
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Frontend
+- Een betere manier om holidays van een gebruiker op te halen (geen textbox)
+- Frontend tests toevoegen
+- Een aparte dialog voor het verwijderen van holidays
+- Mogelijkheid om holidays te bewerken
+- Validatie  en foutmeldingen tonen bij ongeldige invoer
+- Backend fouten tonen bij het opslaan
+- UI verbeteringen

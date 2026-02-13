@@ -2,6 +2,12 @@
   <button (click)="openCreateHolidayDialog()">Add Holiday</button>
 </div>
 
+<input
+  type="text"
+  placeholder="Employee ID"
+  (input)="onEmployeeIdChange($event.target.value)"
+/>
+
 <div class="calendar-header">
     <button (click)="viewDate = addMonths(viewDate, -1)"></button> 
     <h2>{{ viewDate | date: 'MMMM yyyy' }}</h2>

@@ -31,10 +31,17 @@ export class CalendarComponent implements OnInit {
   view: CalendarView = CalendarView.Month;
   events: CalendarEvent[] = [];
   showCreateHoliday = false;
+  employeeId = '';
 
   constructor(private holidayService: Holidays) {}
 
   ngOnInit(): void {
+    this.loadHolidays();
+  }
+
+  //Getting employeeId by textbox
+  onEmployeeIdChange(value: string) {
+    this.employeeId = value;
     this.loadHolidays();
   }
 
@@ -57,6 +64,7 @@ export class CalendarComponent implements OnInit {
 
   //Create a holiday based on the form data
   saveHoliday(data: any) {
+    data.employeeId = this.employeeId;
     this.holidayService.createHoliday(data).subscribe(() => {
       this.closeCreateHolidayDialog();
       this.loadHolidays();
@@ -87,7 +95,7 @@ export class CalendarComponent implements OnInit {
 
   //Loading all holidays and make them visible in the calendar
   loadHolidays(): void {
-    this.holidayService.getAllHolidays().subscribe(holidays => {
+    this.holidayService.getAllHolidays(this.employeeId).subscribe(holidays => {
       const holidayEvents: CalendarEvent[] = [];
 
       holidays.forEach(h => {

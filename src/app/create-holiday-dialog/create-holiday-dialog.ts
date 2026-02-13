@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Holidays } from '../services/holidays';
+//import { CalendarComponent } from '../calendar/calendar';
 
 @Component({
   selector: 'app-create-holiday-dialog',
@@ -18,6 +19,8 @@ export class CreateHolidayDialogComponent {
   startOfHoliday = new Date();
   endOfHoliday = new Date();
 
+  
+
   constructor(private holidayService: Holidays) {}
 
   onCancel() {
@@ -27,6 +30,8 @@ export class CreateHolidayDialogComponent {
   onSave() {
     const startDate = new Date(this.startOfHoliday);
     const endDate = new Date(this.endOfHoliday);
+
+    //console.log(this.calendar.holidayId);
 
     this.save.emit({
       holidayLabel: this.holidayLabel,

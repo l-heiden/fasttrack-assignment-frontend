@@ -10,8 +10,8 @@ export class Holidays {
 
   constructor(private http: HttpClient) {}
 
-  getAllHolidays(): Observable<any[]> {
-    return this.http.get<any[]>(this.baseUrl + "/klm012345");
+  getAllHolidays(employeeId: any): Observable<any[]> {
+    return this.http.get<any[]>(this.baseUrl + "/" + employeeId);
   }
 
   createHoliday(holiday: any) {
@@ -19,7 +19,6 @@ export class Holidays {
   }
 
   deleteHoliday(id: any) {
-    console.log(this.baseUrl + "/" + id);
     return this.http.delete(this.baseUrl + "/" + id);
   }
 }
